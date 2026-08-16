@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Playable builds — Vigil &amp; Ashfall</title>
+    <style>
+      :root { --bg:#08090c; --card:#0e1015; --line:#1c1f27; --ink:#e8e6e1; --dim:#8b8b93;
+              --vigil:#c8492f; --ash:#d99a3c; }
+      * { box-sizing:border-box; }
+      body { margin:0; background:var(--bg); color:var(--ink); line-height:1.65;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        -webkit-font-smoothing:antialiased; }
+      .wrap { max-width:940px; margin:0 auto; padding:72px 22px 90px; }
+
+      header { margin-bottom:56px; }
+      h1 { margin:0 0 14px; font-size:clamp(26px,5vw,40px); letter-spacing:.16em; font-weight:600; }
+      .sub { color:var(--dim); font-size:14px; max-width:62ch; margin:0; }
+
+      .grid { display:grid; gap:22px; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); }
+
+      .card { background:var(--card); border:1px solid var(--line); padding:28px 26px 26px;
+        display:flex; flex-direction:column; position:relative; }
+      .card::before { content:""; position:absolute; top:0; left:0; right:0; height:2px; }
+      .card.v::before { background:var(--vigil); }
+      .card.a::before { background:var(--ash); }
+
+      .card h2 { margin:0 0 4px; font-size:21px; letter-spacing:.2em; font-weight:600; }
+      .tag { font-size:11px; letter-spacing:.13em; color:var(--dim); margin-bottom:16px; }
+      .card p { margin:0 0 18px; font-size:13.5px; color:#c3c1bd; }
+
+      ul { margin:0 0 22px; padding-left:17px; font-size:12.5px; color:var(--dim); }
+      li { margin-bottom:5px; }
+
+      .play { margin-top:auto; display:inline-block; text-align:center; text-decoration:none;
+        padding:12px 20px; font-size:12.5px; letter-spacing:.18em; font-weight:600;
+        border:1px solid; transition:.15s; }
+      .card.v .play { color:var(--vigil); border-color:var(--vigil); }
+      .card.v .play:hover { background:var(--vigil); color:#0a0a0c; }
+      .card.a .play { color:var(--ash); border-color:var(--ash); }
+      .card.a .play:hover { background:var(--ash); color:#0a0a0c; }
+
+      .meta { margin-top:14px; font-size:11px; color:#5f6068; letter-spacing:.05em; }
+
+      footer { margin-top:56px; padding-top:26px; border-top:1px solid var(--line);
+        color:var(--dim); font-size:12px; }
+      footer strong { color:#c3c1bd; font-weight:600; }
+      code { background:#151820; padding:1px 6px; font-size:11.5px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>VIGIL &amp; ASHFALL</h1>
+        <p class="sub">Two Unity 6 games running directly in your browser — no download, no install.
+        Both are built on a shared server-authoritative simulation core.</p>
+      </header>
+
+      <div class="grid">
+        <div class="card v">
+          <h2>VIGIL</h2>
+          <div class="tag">CO-OPERATIVE SURVIVAL HORROR</div>
+          <p>Four people are inside a facility that has lost power. Something is inside with them.
+          Restore the generators, reach extraction — you cannot fight it, only manage what it knows.</p>
+          <ul>
+            <li>Antagonist awareness is continuous, not binary — it accrues and decays</li>
+            <li>Sound heard through walls localises poorly on purpose, so it searches the wrong room</li>
+            <li>A Director forces it to disengage on a timer, even while winning</li>
+          </ul>
+          <a class="play" href="vigil/">PLAY VIGIL</a>
+          <div class="meta">WASD · mouse look · shift sprint · E interact</div>
+        </div>
+
+        <div class="card a">
+          <h2>ASHFALL</h2>
+          <div class="tag">OPEN-WORLD SURVIVAL SHOOTER</div>
+          <p>A 4 km streamed procedural landscape with squad-coordinated AI, physics vehicles and
+          a day/night weather cycle that feeds enemy perception.</p>
+          <ul>
+            <li>The world is a pure function of the seed — nothing is authored or stored</li>
+            <li>Enemies fight as squads, with fire tickets and flanking slots</li>
+            <li>Terrain streams in around you as you move</li>
+          </ul>
+          <a class="play" href="ashfall/">PLAY ASHFALL</a>
+          <div class="meta">WASD · mouse look · shift sprint · E interact · M map</div>
+        </div>
+      </div>
+
+      <footer>
+        <p><strong>Single player in the browser.</strong> Both games ship 1–4 player co-op, but a browser
+        tab cannot listen for incoming connections, so the web builds run the full simulation locally
+        against a no-op transport. Co-op needs the desktop builds.</p>
+        <p><strong>First load takes a moment</strong> — the engine and world data download once, then cache.
+        Use a desktop browser (Chrome, Edge or Firefox); click the game once so it takes keyboard focus.
+        Press <code>Esc</code> to release the mouse cursor.</p>
+      </footer>
+    </div>
+  </body>
+</html>
